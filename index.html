@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div style="display:flex;justify-content:center;align-items:center;height:100vh;">
+<div class="card" style="text-align:center;max-width:400px">
+<h1>Learn Python</h1>
+<p>Interactive • Modern • Smart Learning</p>
+<button class="btn" onclick="start()">Start Learning</button>
+</div>
+</div>
+
+<script>
+function start(){
+ let name=prompt("Enter your name:");
+ if(name){
+  localStorage.setItem("username",name);
+  localStorage.setItem("xp",0);
+  localStorage.setItem("level",1);
+  window.location.href="dashboard.html";
+ }
+}
+</script>
+</body>
+</html>

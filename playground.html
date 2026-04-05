@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Playground</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/pyodide/v0.23.4/full/pyodide.js"></script>
+</head>
+<body>
+
+<h1 style="text-align:center">Python Playground</h1>
+
+<div style="text-align:center">
+<textarea id="code" rows="10" cols="50">print("Hello World")</textarea><br><br>
+<button class="btn" onclick="run()">Run Code</button>
+</div>
+
+<pre id="output" class="card"></pre>
+
+<script>
+let pyodideReadyPromise = loadPyodide();
+
+async function run(){
+ let pyodide = await pyodideReadyPromise;
+ let code = document.getElementById("code").value;
+
+ try{
+  pyodide.runPython(`
+import sys
+from io import StringIO
+sys.stdout = StringIO()
+  `);
+
+  pyodide.runPython(code);
+
+  let output = pyodide.runPython("sys.stdout.getvalue()");
+  document.getElementById("output").innerText = output;
+
+ }catch(err){
+  document.getElementById("output").innerText = err;
+ }
+}
+</script>
+
+</body>
+</html>

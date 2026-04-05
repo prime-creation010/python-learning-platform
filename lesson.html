@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Lessons</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<h1 style="text-align:center">Python Learning Roadmap</h1>
+
+<!-- LESSON 1 -->
+<div class="card">
+<h2>1. Introduction to Python</h2>
+<p>
+Python is a high-level programming language known for its simplicity and readability. It was created by Guido van Rossum and is widely used in web development, artificial intelligence, automation, and data science. Python code looks similar to English, which makes it beginner-friendly.
+Unlike many languages, Python does not require complicated syntax like semicolons or brackets. This makes learning faster and more enjoyable. Python is also interpreted, meaning it runs line by line, which helps in debugging.
+Learning Python opens doors to many career opportunities and helps you understand programming fundamentals clearly.
+</p>
+<button class="btn" onclick="complete(10)">Complete (+10 XP)</button>
+</div>
+
+<!-- LESSON 2 -->
+<div class="card">
+<h2>2. Variables & Data Types</h2>
+<p>
+Variables are used to store data in Python. For example, x = 10 stores an integer value. Python automatically detects the data type, so you don’t need to define it explicitly.
+Common data types include integers (int), decimals (float), text (string), and boolean (True/False). Variables can change during program execution, making them dynamic.
+Understanding variables is essential because every program relies on storing and manipulating data.
+</p>
+<button class="btn" onclick="complete(10)">Complete (+10 XP)</button>
+</div>
+
+<!-- LESSON 3 -->
+<div class="card">
+<h2>3. Input & Output</h2>
+<p>
+Python uses print() to display output and input() to take user input. The input() function always returns a string, so sometimes you need to convert it using int() or float().
+Example: name = input("Enter your name:") allows user interaction.
+This concept is important for building interactive applications like forms and games.
+</p>
+<button class="btn" onclick="complete(10)">Complete (+10 XP)</button>
+</div>
+
+<!-- LESSON 4 -->
+<div class="card">
+<h2>4. Operators</h2>
+<p>
+Operators perform operations on variables. Arithmetic operators include +, -, *, /. Comparison operators include ==, !=, >, <. Logical operators like and, or, not help combine conditions.
+Operators are used in calculations and decision-making processes in programs.
+</p>
+<button class="btn" onclick="complete(10)">Complete (+10 XP)</button>
+</div>
+
+<!-- LESSON 5 -->
+<div class="card">
+<h2>5. Conditional Statements</h2>
+<p>
+Conditional statements allow programs to make decisions. Python uses if, elif, and else.
+Example:
+if x > 10:
+    print("Greater")
+else:
+    print("Smaller")
+These are essential for controlling program flow.
+</p>
+<button class="btn" onclick="complete(10)">Complete (+10 XP)</button>
+</div>
+
+<!-- LESSON 6 -->
+<div class="card">
+<h2>6. Loops</h2>
+<p>
+Loops allow repetition of tasks. Python provides for and while loops.
+Example:
+for i in range(5):
+    print(i)
+Loops save time and reduce code repetition. They are widely used in automation and data processing.
+</p>
+<button class="btn" onclick="complete(15)">Complete (+15 XP)</button>
+</div>
+
+<!-- LESSON 7 -->
+<div class="card">
+<h2>7. Functions</h2>
+<p>
+Functions are reusable blocks of code. They are defined using def keyword.
+Example:
+def greet():
+    print("Hello")
+Functions help organize code and improve readability.
+</p>
+<button class="btn" onclick="complete(15)">Complete (+15 XP)</button>
+</div>
+
+<!-- LESSON 8 -->
+<div class="card">
+<h2>8. Lists</h2>
+<p>
+Lists store multiple values in one variable.
+Example:
+numbers = [1,2,3]
+Lists are mutable, meaning they can be changed. They are widely used for storing collections of data.
+</p>
+<button class="btn" onclick="complete(15)">Complete (+15 XP)</button>
+</div>
+
+<!-- LESSON 9 -->
+<div class="card">
+<h2>9. Dictionaries</h2>
+<p>
+Dictionaries store data in key-value pairs.
+Example:
+student = {"name":"Priyam","age":16}
+They are useful for structured data.
+</p>
+<button class="btn" onclick="complete(20)">Complete (+20 XP)</button>
+</div>
+
+<!-- LESSON 10 -->
+<div class="card">
+<h2>10. Introduction to OOP</h2>
+<p>
+Object-Oriented Programming (OOP) uses classes and objects. It helps structure complex programs.
+Example:
+class Student:
+    pass
+OOP is used in large applications and software development.
+</p>
+<button class="btn" onclick="complete(25)">Complete (+25 XP)</button>
+</div>
+
+<script>
+function complete(val){
+ let xp=parseInt(localStorage.getItem("xp"))||0;
+ xp+=val;
+ localStorage.setItem("xp",xp);
+ alert("Lesson Completed! XP Updated 🚀");
+}
+</script>
+
+</body>
+</html>

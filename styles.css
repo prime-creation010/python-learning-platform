@@ -1,0 +1,78 @@
+body{
+  margin:0;
+  font-family:Poppins, sans-serif;
+  background:linear-gradient(135deg,#c7d2fe,#fbcfe8);
+  color:#1e293b;
+}
+
+/* Cards */
+.card{
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(12px);
+  border-radius:16px;
+  padding:20px;
+  margin:20px auto;
+  width:80%;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+/* Buttons */
+.btn{
+  padding:10px 15px;
+  margin:5px;
+  border:none;
+  border-radius:10px;
+  background:#ff914d;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  background:#fb7a2c;
+}
+
+/* Center layout */
+.center{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* Sidebar */
+.sidebar{
+  width:220px;
+  background:#1e293b;
+  color:white;
+  height:100vh;
+  padding:20px;
+}
+
+.sidebar p{
+  cursor:pointer;
+  margin:10px 0;
+}
+
+/* Main */
+.main{
+  flex:1;
+  padding:20px;
+}
+
+/* Textarea */
+textarea{
+  width:80%;
+  border-radius:10px;
+  padding:10px;
+  font-family:monospace;
+}
+
+/* Output */
+pre{
+  white-space:pre-wrap;
+}

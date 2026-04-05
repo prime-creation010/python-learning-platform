@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+
+<!-- CSS -->
+<link rel="stylesheet" href="styles.css">
+
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div style="display:flex">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+<h2>Prime Creations</h2>
+
+<p onclick="go('lesson.html')">📘 Lessons</p>
+<p onclick="go('quiz.html')">🧠 Quiz</p>
+<p onclick="go('playground.html')">💻 Playground</p>
+<p onclick="go('contact.html')">📩 Contact</p>
+
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<div class="card">
+<h2 id="welcome"></h2>
+<p>XP: <b id="xp"></b></p>
+<p>Level: <b id="level"></b></p>
+</div>
+
+<div class="card">
+<h3>Your Journey 🚀</h3>
+<p>
+Start from lessons, test your knowledge in quizzes, and practice coding in the playground.
+Keep earning XP to level up and become a Python pro!
+</p>
+</div>
+
+</div>
+
+</div>
+
+<script>
+let user = localStorage.getItem("username");
+
+if(!user){
+  window.location.href = "index.html";
+}
+
+document.getElementById("welcome").innerText = "Welcome, " + user;
+
+let xp = parseInt(localStorage.getItem("xp")) || 0;
+let level = 1;
+
+if(xp > 50) level = 2;
+if(xp > 120) level = 3;
+
+localStorage.setItem("level", level);
+
+document.getElementById("xp").innerText = xp;
+document.getElementById("level").innerText = level;
+
+function go(page){
+  window.location.href = page;
+}
+</script>
+
+</body>
+</html>

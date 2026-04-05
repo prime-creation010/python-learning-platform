@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<h1 style="text-align:center">Python Smart Quiz</h1>
+
+<div id="quiz"></div>
+
+<h2 id="score" style="text-align:center"></h2>
+
+<script>
+let questions = [
+{q:"Python is?", options:["Compiled","Interpreted","Both"], a:1, exp:"Python is an interpreted language."},
+{q:"List uses?", options:["()","[]","{}"], a:1, exp:"Lists use square brackets []."},
+{q:"Tuple is?", options:["Mutable","Immutable","Both"], a:1, exp:"Tuples are immutable."},
+{q:"Dictionary uses?", options:["[]","{}","()"], a:1, exp:"Dictionaries use {}."},
+{q:"print() does?", options:["Input","Output","Loop"], a:1, exp:"print() outputs data."},
+{q:"input() returns?", options:["int","string","float"], a:1, exp:"input() returns string."},
+{q:"Python supports OOP?", options:["Yes","No","Maybe"], a:0, exp:"Python supports OOP."},
+{q:"Which is loop?", options:["if","for","def"], a:1, exp:"for is a loop."},
+{q:"Function keyword?", options:["fun","def","function"], a:1, exp:"def defines function."},
+{q:"== means?", options:["assign","compare","loop"], a:1, exp:"== compares values."},
+{q:"len() does?", options:["length","loop","logic"], a:0, exp:"len() gives length."},
+{q:"True is?", options:["string","boolean","int"], a:1, exp:"True is boolean."},
+{q:"Python file extension?", options:[".py",".java",".cpp"], a:0, exp:".py is correct."},
+{q:"Range is used in?", options:["loop","function","class"], a:0, exp:"range() is used in loops."},
+{q:"Class keyword?", options:["class","define","object"], a:0, exp:"class defines class."}
+];
+
+let score = 0;
+
+questions.forEach((q,i)=>{
+ document.getElementById("quiz").innerHTML += `
+ <div class="card">
+ <p><b>${i+1}. ${q.q}</b></p>
+ ${q.options.map((op,j)=>`
+ <button class="btn" onclick="check(${i},${j}, this)">${op}</button>
+ `).join("")}
+ <p id="exp${i}"></p>
+ </div>
+ `;
+});
+
+function check(i,selected,btn){
+ let q = questions[i];
+ let exp = document.getElementById("exp"+i);
+
+ if(btn.classList.contains("done")) return;
+
+ if(selected == q.a){
+  btn.style.background="green";
+  exp.innerHTML = "✔ Correct! "+q.exp;
+  score++;
+ } else {
+  btn.style.background="red";
+  exp.innerHTML = "❌ Wrong! "+q.exp;
+ }
+
+ btn.classList.add("done");
+
+ document.getElementById("score").innerText = "Score: "+score+"/"+questions.length;
+}
+</script>
+
+</body>
+</html>
